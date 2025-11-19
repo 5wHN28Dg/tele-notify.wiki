@@ -22,3 +22,8 @@ to run tele-notify you will need a terminal emulator, on android the go to is Te
     ```
     pkg install tesseract python python-pip rust libxslt python-scipy matplotlib && pip install pytesseract Telethon cryptg tenacity beautifulsoup4 lxml meson-python requests
     ```
+5. download tesseract arabic data file `ara.traineddata` and put it in the right place:
+    ```
+    curl -L -o /data/data/com.termux/files/usr/share/tessdata/ara.traineddata \
+    https://raw.githubusercontent.com/tesseract-ocr/tessdata/main/ara.traineddata
+    ```
