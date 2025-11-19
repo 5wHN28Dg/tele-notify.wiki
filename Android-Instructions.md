@@ -1,6 +1,4 @@
-These instructions are still WIP but as of now, they work, you will be able to run tele-notify on your android machine (properly your phone or tablet):
-
-To run tele-notify you will need a terminal emulator, on android the go to is Termux and just like with a desktop OS, you will also need to install all the dependencies that the script needs and rely on.
+To run tele-notify you will need a terminal emulator, on android the go to is Termux and just like with a desktop OS, you will also need to install all the dependencies that the script needs and relies on.
 ### prerequisites
 * Termux (get it from [F-Droid](https://f-droid.org/en/packages/com.termux/) or [Google Play](https://play.google.com/store/apps/details?id=com.termux) or [GitHub](https://github.com/termux/termux-app/releases/latest))
 * an internet connection obviously
