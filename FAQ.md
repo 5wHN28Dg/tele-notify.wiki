@@ -18,3 +18,5 @@ You haven't installed tesseract system-level binary.
 Use your brain.
 ### Why does the script sometimes forward messages to 'me' instead of target_chat?
 This is something temporary that I have implemented after switching to the new filtering logic for jobs, to catch any false negative, I think I will remove it once I am fully confident with the robustness of experience, responsibility, certification logic.
+### Why there is only Android instructions (where is iOS)?
+Well it is because I couldn't find a way to get/install tesseract system-level binary on iOS.
