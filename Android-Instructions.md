@@ -10,11 +10,15 @@ to run tele-notify you will need a terminal emulator, on android the go to is Te
     ```
     termux-change-repo
     ```
-2. give Termux file system access:
+2. update installed packages:
+    ```
+    pkg upgrade
+    ```
+3. give Termux file system access:
     ```
     termux-setup-storage
     ```
-3. install all the necessary packages and libraries:
+4. install all the necessary packages and libraries:
     ```
-    Pkg install tesseract python python-pip rust libxslt python-scipy matplotlib && pip install pytesseract Telethon cryptg tenacity beautifulsoup4 lxml meson-python requests
+    pkg install tesseract python python-pip rust libxslt python-scipy matplotlib && pip install pytesseract Telethon cryptg tenacity beautifulsoup4 lxml meson-python requests
     ```
