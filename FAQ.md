@@ -95,5 +95,5 @@ you know what, I think I need to do something about this!
 
 <details>
 <summary><strong>Why use Telethon instead of python-telegram-bot or Pyrogram?</strong></summary>
-I blindly trusted Telethon devs when they said (I think) “we are the best” (not exactly, i did look into it a bit when i started working on this).
+I blindly trusted Telethon devs when they said (I think) “we are the best” (not exactly, i did look into it a bit when I started working on this).
 </details>
