@@ -4,6 +4,7 @@ To run tele-notify you will need a terminal emulator, on android the go to is Te
 ### prerequisites
 * Termux (get it from [F-Droid](https://f-droid.org/en/packages/com.termux/) or [Google Play](https://play.google.com/store/apps/details?id=com.termux) or [GitHub](https://github.com/termux/termux-app/releases/latest))
 * an internet connection obviously
+* [FakeStandby](https://github.com/JonasBernard/FakeStandby) to turn off the screen without switching the device into standby which may kill Termux, this is highly recommended in certain scenarios.
 
 ### steps
 1. (optional) if you did not install the Google Play version, then you may 1st want to set up or choose a repo for Termux to improve the download speed, I personally selected the Cloudflare cached repo:
@@ -36,3 +37,4 @@ To run tele-notify you will need a terminal emulator, on android the go to is Te
     ```
     python3 main.py
     ```
+9. (optional) if you intend to leave the script running even when you're not actively using your device, then it might be wise to use FakeStandby.
