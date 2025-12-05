@@ -1,6 +1,4 @@
-Here is the FAQ grouped by category. I have kept your exact text and formatting.
-
-### Setup & Configuration
+## Setup & Configuration
 
 <details>
 <summary><strong>How do I get my Telegram API credentials?</strong></summary>
@@ -22,7 +20,7 @@ READ the README
 Well, it is because I couldn't find a way to get/install tesseract system-level binary on iOS.
 </details>
 
-### Troubleshooting & Common Errors
+## Troubleshooting & Common Errors
 
 <details>
 <summary><strong>Why isn't the script forwarding any messages?</strong></summary>
@@ -34,7 +32,7 @@ Either the filter is too strict or the logic is wrong. Check your conditions and
 You haven't installed the tesseract system-level binary.
 </details>
 
-### Filtering Logic & Script Behavior
+## Filtering Logic & Script Behavior
 
 <details>
 <summary><strong>How does the script determine if a job is “entry-level” vs “mid-level”?</strong></summary>
@@ -51,12 +49,7 @@ This is something temporary that I have implemented after switching to the new f
 It means if the message to be sent/forwarded is 80% or more similar to any of the last 10 forwarded messages then this message will be flagged as a duplicate, needless to say that a 1.0 similarity means an exact character to character match; after months with 0.8 it seems spot on for my use case.
 </details>
 
-<details>
-<summary><strong>How do I handle the 'special_chat' with web scraping?</strong></summary>
-you know what, I think I need to do something about this!
-</details>
-
-### Development, Customization & Testing
+## Development, Customization & Testing
 
 <details>
 <summary><strong>Can I use this for non-job-related filtering?</strong></summary>
@@ -83,7 +76,7 @@ I will provide the test.py file that I am using to test new changes to the filte
 See the previous question.
 </details>
 
-### Architecture & Design Choices
+## Architecture & Design Choices
 
 <details>
 <summary><strong>Why are there two separate branches (main vs. testing)?</strong></summary>
@@ -100,7 +93,7 @@ Because it gets the job done, I do not need a database for my use case, though t
 I blindly trusted Telethon devs when they said (I think) “we are the best” (not exactly, I did look into it a bit when I started working on this).
 </details>
 
-### Usage & Safety
+## Usage & Safety
 
 <details>
 <summary><strong>Will this get my Telegram account banned?</strong></summary>
