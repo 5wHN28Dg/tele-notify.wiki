@@ -1,6 +1,6 @@
 Beside the TG channels being monitored, there are also the traditional job boards that are scraped when the TG job post is ambiguous with nothing useful, but a link to the job board so here is a list of the job boards that are currently supported:
-* Iraq Jobs Scout
-* LinkedIn 
+* [Iraq Jobs Scout](https://iqjscout.com/)
+* [LinkedIn](https://www.linkedin.com/) 
 
 here are the job boards that are currently being considered to be added:
 * [Taeen](https://taeen.iq/ar)
