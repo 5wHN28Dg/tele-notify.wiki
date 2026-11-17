@@ -6,6 +6,13 @@ The v4 filter is written in Nim. For every post it gives one of three verdicts, 
 | `review` | Role and place fit, but the level is unclear. Goes to your Saved Messages |
 | `reject` | Not for you; the reason says why |
 
+## What it reads
+
+Before deciding, v4 gathers:
+- the post text;
+- the text in its pictures (OCR with tesseract, Arabic and English; it runs in the background, so the bot never freezes);
+- the job page, when the post has exactly one link to a supported board. See [[Job Boards]].
+
 ## How it decides
 
 1. **Not a job advert?** Job seekers, course ads and school notices are rejected; so is a post with no job wording at all (مطلوب، تعلن، hiring, vacancy, CV…).
@@ -24,6 +31,7 @@ Old behaviour: posts with nothing about level were *published*. On real data tha
 ```bash
 nimble build -d:release
 ./telenotify check --config:config.json post.txt     # one post, with reasons
+./telenotify check --config:config.json --image:ad.jpg --show-text post.txt   # with a picture; show what it read
 ./telenotify eval --config:config.json corpus.jsonl  # a labelled collection of posts
 ```
 

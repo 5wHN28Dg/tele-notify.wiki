@@ -1,11 +1,28 @@
-Beside the TG channels being monitored, there are also the traditional job boards that are scraped when the TG job post is ambiguous with nothing useful, but a link to the job board so here is a list of the job boards that are currently supported:
-* [Iraq Jobs Scout](https://iqjscout.com/)
-* [LinkedIn](https://www.linkedin.com/) 
-* [Taeen](https://taeen.iq/ar)
-* [Khana](https://khana.jobs/)
-* [Workable](https://jobs.workable.com/)
-* [mselect](https://www.mselect.com/)
+Besides the Telegram channels themselves, tele-notify reads the **job page** when a post links to a known job board. Many posts are only "#Basrah + a link", and the details (experience, location) live on the page.
 
-This list may or may not expand in the future, it will depend on whether I will encounter other relevant job boards.
+## Supported (v4, Nim)
 
-All of these are on `main` now (Python version). Stage 2 of the Nim rewrite will port each one as a small, separately tested scraper.
+The list was chosen by counting the links in the 3,834 latest posts of the watched channels (November 2026).
+
+| Board | Example link | What is read |
+|---|---|---|
+| [Khana](https://khana.jobs/) | `khana.jobs/jobs/9915` | title, location, description (from Khana's API) |
+| [Taeen](https://taeen.iq/ar) | `taeen.iq/ar/jobs/<id>` | title, city, years of experience, description (from Taeen's API) |
+| [LinkedIn](https://www.linkedin.com/) jobs | `linkedin.com/jobs/view/<id>` | title (includes the location) and description |
+| LinkedIn posts | `linkedin.com/posts/...` | the post text |
+| `lnkd.in` short links | `lnkd.in/<code>` | followed to the real page, which is read if supported |
+| [Yadanoo](https://yadanoo.com/) (formerly Iraq Jobs Scout) | `yadanoo.com/job/<id>` | the page's structured job data (schema.org JobPosting) |
+| [Shift](https://shift-iraq.com/) | `shift-iraq.com/jobs/<id>` | same |
+
+Any other career site that publishes schema.org `JobPosting` data can be added without code: put its domain in `extra_job_sites` in `config.json`.
+
+Rules:
+- Only posts with **exactly one** job link are followed; a post with several links is usually several jobs.
+- Each download has a 20-second limit, and a failure never stops the bot.
+
+## No longer supported
+
+* **Iraq Jobs Scout**: `iqjscout.com` now redirects to Yadanoo's home page, so old links lead nowhere.
+* **Workable** and **mselect**: no channel has posted these links recently, so there was nothing real to test against. They can come back if they show up again.
+
+The Python version (v3) still reads the old list: IJS, LinkedIn, Taeen, Khana, Workable, mselect.

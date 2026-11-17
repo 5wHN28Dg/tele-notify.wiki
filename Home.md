@@ -9,7 +9,7 @@ tele-notify is being rewritten in Nim, in stages. The Python version keeps worki
 | Stage | What | Status |
 |---|---|---|
 | 1 | Filter core: `telenotify check` / `telenotify eval` | ✅ on `main` |
-| 2 | OCR and job-board scrapers | ⏳ |
+| 2 | OCR and job-board reading | ✅ on `main` |
 | 3 | Telegram listener (TDLib) | ⏳ |
 | 4 | Side-by-side run, then switch | ⏳ |
 
