@@ -1,0 +1,36 @@
+The v4 filter is written in Nim. For every post it gives one of three verdicts, **with the reasons**:
+
+| Verdict | Meaning |
+|---|---|
+| `publish` | Positive evidence that it's an entry-level job in your field, in Basra (or remote) |
+| `review` | Role and place fit, but the level is unclear. Goes to your Saved Messages |
+| `reject` | Not for you; the reason says why |
+
+## How it decides
+
+1. **Not a job advert?** Job seekers, course ads and school notices are rejected; so is a post with no job wording at all (مطلوب، تعلن، hiring, vacancy, CV…).
+2. **Multi-job posts** are split into one block per job, so the experience requirement of job 2 doesn't spoil job 5.
+3. For each job:
+   * **Role**: your keywords, ignoring roles marked senior/lead/manager/مشرف/اول…
+   * **Location**: a "📍 / Location: / موقع العمل / من سكنة" line decides first. "شارع البصرة" in Baghdad isn't Basra.
+   * **Experience**: the *number* of years required is extracted ("3+ years", "خبرة لا تقل عن ٣ سنوات", "سنة – خمس سنوات" → 1). More than `max_experience_years` (default 1) means reject.
+   * **Certifications**: a required cert means reject. "Apply even if you don't meet every requirement" can only excuse a cert, never years.
+   * **Level**: an entry-level word (intern, حديث التخرج…), "0–1 years", or an entry-level role (help desk) means publish. Nothing either way means review.
+
+Old behaviour: posts with nothing about level were *published*. On real data that caused most false positives. To get it back, set `"publish_when_unsure": true` in `config.json`.
+
+## Testing your keywords
+
+```bash
+nimble build -d:release
+./telenotify check --config:config.json post.txt     # one post, with reasons
+./telenotify eval --config:config.json corpus.jsonl  # a labelled collection of posts
+```
+
+`corpus.jsonl` has one JSON object per line: `{"id": 1, "text": "...", "label": "TRUE"}` (`TRUE`, `FALSE` or `UNSURE`). Add `--show:fp` to list the false positives.
+
+## New optional config keys
+
+`max_experience_years`, `publish_when_unsure`, `field_keywords_en/_ar`, `extra_seniority`, `extra_job_signals`, `extra_not_a_job`, `extra_other_places`, `extra_location_markers`, `extra_role_exclusions`. Your existing keys work unchanged; `responsibility_keywords` is no longer used.
+
+The full explanation is in [`docs/rewrite-guide.md`](https://github.com/5wHN28Dg/tele-notify/blob/main/docs/rewrite-guide.md).

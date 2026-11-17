@@ -2,4 +2,4 @@ I will provide instructions on how to set up autostart upon system boot only for
 
 all you need is to do is the following:
 
-TBC
+TBC. A ready-made systemd unit file will ship in the repo with stage 3 of the Nim rewrite (the Telegram listener), and this page will be updated then.

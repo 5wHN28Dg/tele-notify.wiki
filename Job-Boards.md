@@ -2,9 +2,10 @@ Beside the TG channels being monitored, there are also the traditional job board
 * [Iraq Jobs Scout](https://iqjscout.com/)
 * [LinkedIn](https://www.linkedin.com/) 
 * [Taeen](https://taeen.iq/ar)
-* [Khana](https://khana.jobs/)*
-* [Workable](https://jobs.workable.com/)*
+* [Khana](https://khana.jobs/)
+* [Workable](https://jobs.workable.com/)
+* [mselect](https://www.mselect.com/)
 
 This list may or may not expand in the future, it will depend on whether I will encounter other relevant job boards.
 
-** currently in the testing branch only
+All of these are on `main` now (Python version). Stage 2 of the Nim rewrite will port each one as a small, separately tested scraper.

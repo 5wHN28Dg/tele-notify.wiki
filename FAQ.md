@@ -36,7 +36,7 @@ You haven't installed the tesseract system-level binary.
 
 <details>
 <summary><strong>How does the script determine if a job is “entry-level” vs “mid-level”?</strong></summary>
-Any term in the entry_level list is treated as entry-level, the same logic applies to the rest.
+Any term in the entry_level list is treated as entry-level, the same logic applies to the rest.<br><br>In v4 (Nim) the filter needs <i>positive</i> evidence of entry level (a level word, "0-1 years", or an entry-level role); see [[New filter (v4)]].
 </details>
 
 <details>
@@ -68,12 +68,12 @@ Yep you can, just adjust the regex patterns used as needed (easier said than don
 
 <details>
 <summary><strong>How can I test my keyword filters without actually forwarding messages?</strong></summary>
-I will provide the test.py file that I am using to test new changes to the filtering system.
+With the v4 (Nim) filter: `./telenotify check --config:config.json post.txt` shows the verdict and the reasons, and `./telenotify eval` runs it over a whole labelled collection. See [[New filter (v4)]].
 </details>
 
 <details>
 <summary><strong>What's the best way to debug why a specific message wasn't matched?</strong></summary>
-See the previous question.
+Run `./telenotify check` on it: every verdict lists its reasons (which role, which location line, how many years of experience were found, and so on).
 </details>
 
 ## Architecture & Design Choices
