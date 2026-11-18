@@ -15,7 +15,7 @@ Before deciding, v4 gathers:
 
 ## How it decides
 
-1. **Not a job advert?** Job seekers, course ads and school notices are rejected; so is a post with no job wording at all (مطلوب، تعلن، hiring, vacancy, CV…).
+1. **Not a job advert?** Job seekers (including CVs: a line that is just "WHO AM I?" or "Career objective"), course ads and school notices are rejected; so is a post with no job wording at all (مطلوب، تعلن، hiring, vacancy, CV…).
 2. **Multi-job posts** are split into one block per job, so the experience requirement of job 2 doesn't spoil job 5.
 3. For each job:
    * **Role**: your keywords, ignoring roles marked senior/lead/manager/مشرف/اول…
@@ -23,6 +23,10 @@ Before deciding, v4 gathers:
    * **Experience**: the *number* of years required is extracted ("3+ years", "خبرة لا تقل عن ٣ سنوات", "سنة – خمس سنوات" → 1). More than `max_experience_years` (default 1) means reject.
    * **Certifications**: a required cert means reject. "Apply even if you don't meet every requirement" can only excuse a cert, never years.
    * **Level**: an entry-level word (intern, حديث التخرج…), "0–1 years", or an entry-level role (help desk) means publish. Nothing either way means review.
+   * **Held back for review** even with an entry-level word:
+     - it asks for "extensive / proven / strong experience" or "خبرة واسعة" as a requirement;
+     - it's only for current students ("ان يكون احد طلبة المرحلة الثالثة", "current students only") and doesn't mention graduates;
+     - your role only matched as a degree ("Degree in Engineering") and the headline has a senior word ("HSE Lead"), unless the post welcomes fresh graduates or is a graduate programme.
 
 Old behaviour: posts with nothing about level were *published*. On real data that caused most false positives. To get it back, set `"publish_when_unsure": true` in `config.json`.
 
