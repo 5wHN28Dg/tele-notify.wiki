@@ -23,3 +23,4 @@ tele-notify is being rewritten in Nim, in stages. The Python version keeps worki
 * [[Job Boards]]
 * [[Android Instructions]]
 * [[Autostart setup]]
+- [[Terminal screen|Terminal-screen]]: dashboard, review queue, search and settings in one screen

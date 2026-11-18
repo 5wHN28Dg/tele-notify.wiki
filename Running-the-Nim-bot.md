@@ -69,3 +69,11 @@ If the bot was not running, or had no connection, for more than 10 minutes, it t
 ## Startup backlog
 
 At startup the bot reads every watched chat's unread messages first and logs its progress (`backlog: 25/187 checked`). If a chat can't be read (no connection yet, a timeout), it's tried again about every minute, then less often, until it works; nothing in that chat is marked read before then, so its backlog isn't lost.
+
+## Chats you can't read any more
+
+If a watched channel or group bans you, removes you, or can't be read any more (for example it went private), the bot tells you once in Saved Messages, e.g. "you were banned from X: tele-notify can't read it any more". A public channel you never joined is fine: the bot reads it anyway. Alerts from a dry run say "[dry run]".
+
+## Terminal screen
+
+To watch and manage the bot from a terminal (dashboard, review queue, search, settings), see [[Terminal screen|Terminal-screen]].
