@@ -1,4 +1,4 @@
-The Nim bot (v4) is complete but still being tried next to the Python bot. Until it replaces it, run it with `--dry-run`, so the two bots don't both forward.
+The Nim bot (v4) is the one that runs; it replaced the Python bot on 2026-11-18. `--dry-run` is still there for trying changes without forwarding anything.
 
 ## 1. Build
 
@@ -24,8 +24,8 @@ If Telegram asks for something the bot can't handle (an e-mail address, for exam
 ## 3. Run
 
 ```bash
-./telenotify run --config:config.json --dry-run   # judge and record, forward nothing, mark nothing read
 ./telenotify run --config:config.json             # the real thing
+./telenotify run --config:config.json --dry-run   # judge and record, forward nothing, mark nothing read
 ```
 
 It first goes through each chat's unread messages, oldest first, then watches for new ones. Every message is recorded, so nothing is judged or forwarded twice, even across restarts. To run it on boot, see [[Autostart setup]].
@@ -48,7 +48,7 @@ Per channel: how many posts were published, sent to review and rejected, and how
 
 Dry runs keep their own records: add `--dry-run` to `review` and `stats` to look at them.
 
-## Compare with the Python bot (stage 4)
+## Compare with the Python bot (stage 4, done)
 
 While the dry run runs, it notes what the Python bot sends to your channel. Then:
 

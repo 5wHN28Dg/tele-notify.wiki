@@ -1,3 +1,5 @@
+> **Note:** these instructions are for the retired Python bot (v3, now in `legacy/`). The Nim bot (v4) hasn't been tried on Android; it needs TDLib built for it.
+
 A Telethon client that needs to listen 24/7 should be deployed to a server, so unless you have a compelling argument to justify running this on your android phone or tablet, you should deploy it to a server, anyway let's begin:
 
 To run tele-notify you will need a terminal emulator, on android the go to is Termux and just like with a desktop OS, you will also need to install all the dependencies that the script needs and relies on.

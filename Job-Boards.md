@@ -27,4 +27,4 @@ Rules:
 
 * **Iraq Jobs Scout**: `iqjscout.com` now redirects to Yadanoo's home page, so old links lead nowhere.
 
-The Python version (v3) still reads the old list: IJS, LinkedIn, Taeen, Khana, Workable, mselect.
+The retired Python version (v3, in `legacy/`) read the old list: IJS, LinkedIn, Taeen, Khana, Workable, mselect.
