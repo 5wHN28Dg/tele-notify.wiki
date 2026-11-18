@@ -20,7 +20,7 @@ Before deciding, v4 gathers:
 3. For each job:
    * **Role**: your keywords, ignoring roles marked senior/lead/manager/مشرف/اول…
    * **Location**: a "📍 / Location: / موقع العمل / من سكنة" line decides first. "شارع البصرة" in Baghdad isn't Basra.
-   * **Experience**: the *number* of years required is extracted ("3+ years", "خبرة لا تقل عن ٣ سنوات", "سنة – خمس سنوات" → 1). More than `max_experience_years` (default 1) means reject.
+   * **Experience**: the *number* of years required is extracted ("3+ years", "خبرة لا تقل عن ٣ سنوات", "سنة – خمس سنوات" → 1). More than `max_experience_years` (default 1) means reject. Years marked optional ("preferred", "a plus", "يفضل") only send the post to review; but "preferably" / "يفضل" *after* the years and followed by a field ("5 years, preferably in banking", "خبرة 3 سنوات ويفضل في النفط") only makes the field optional, so the years count.
    * **Certifications**: a required cert means reject. "Apply even if you don't meet every requirement" can only excuse a cert, never years.
    * **Level**: an entry-level word (intern, حديث التخرج…), "0–1 years", or an entry-level role (help desk) means publish. Nothing either way means review.
    * **Held back for review** even with an entry-level word:

@@ -8,15 +8,19 @@ cd ~/tele-notify/tui
 
 First time: `python3 -m venv .venv && .venv/bin/pip install -e .` in that folder.
 
+**Arabic text** is shown right to left in reading order. The screen picks the right way for your terminal: in Kitty only the word order is changed (Kitty joins the letters itself), elsewhere it reorders and joins the letters and tells the terminal not to reorder again. If Arabic still looks reversed, choose by hand with `--bidi=full`, `--bidi=words` or `--bidi=off` (or `TELENOTIFY_BIDI=...`). Under tmux, pick the mode by hand. Text you select and copy in the screen comes out as it was written.
+
 | Tab | Key | What it does |
 |---|---|---|
-| Dashboard | `1` | Running? connected? dry run or real; start / stop / restart (asks first); posts judged today and this week; 14-day chart; numbers per channel; live feed with reasons; alerts; channels that blocked you, became unreadable or went silent |
-| Review | `2` | The review queue. Read each unsure post, then `s` send or `d` discard; `u` undoes the last choice if the bot hasn't sent it yet; `o` opens the link; `r` shows what the filter read from its links. Every choice is also saved as a test label |
+| Dashboard | `1` | Running? connected? dry run or real; start / stop / restart (asks first); posts judged, published, sent for review, rejected and forwarded over a period you pick (`p`: today, 7 or 30 days, this month, this year, all time, or your own dates with `d`), with a chart and numbers per channel; live feed with reasons; alerts; channels that blocked you, became unreadable or went silent |
+| Review | `2` | The review queue. Read each unsure post, then `s` send or `d` discard, or `k` ("match, don't send") for a match that already reached your channel another way; in the dry run, send only records your choice; `u` undoes the last choice if the bot hasn't sent it yet; `o` opens the link; `r` shows what the filter read from its links. Every choice is also saved as a test label |
 | Search | `3` | Search everything the bot judged and see why; `j` re-judges a post with your current settings (`J` follows links too); `p` lets you paste any post to try it |
-| Settings | `4` | Keywords, places, watched chats (by name), the target chat and the bot's options; `t` tests your change on the corpus first; `ctrl+s` saves with a backup and offers to restart the bot |
+| Settings | `4` | Keywords, places (pick an item, then `del`/`x` deletes, `enter` edits, `a` adds, or use the buttons; `D` removes duplicates), watched chats (by name), the target chat and the bot's options; `t` tests your change on the corpus first; `ctrl+s` saves with a backup and offers to restart the bot |
 
 `ctrl+r` refreshes the tab; `ctrl+q` quits (it asks first if Settings has unsaved changes).
 
 How it works: the bot does all the work and keeps its state in `state.sqlite3`; the screen reads that, writes your review choices the same way `telenotify review` does, edits `config.json`, and runs the `telenotify` program whenever the filter itself is needed, so the screen and the bot never disagree about a verdict.
 
 Settings it adds to `config.json`: `keep_text_days` (default 90) is how long each post's text is kept for searching.
+
+How the screen is checked: [UI and UX policy](https://github.com/5wHN28Dg/tele-notify/blob/main/docs/UI-UX-POLICY.md) (draft).
