@@ -5,16 +5,17 @@ The Nim bot (v4) is the one that runs; it replaced the Python bot on 2026-11-18.
 You need [Nim](https://nim-lang.org/install.html) 2.2, tesseract with Arabic, and, for TDLib (Telegram's official library), cmake, a C++ compiler and the zlib and OpenSSL headers.
 
 ```bash
-nimble build -d:release
 JOBS=2 deploy/build-tdlib.sh      # once; about 4 GB of RAM per job, 20-60 minutes
+mkdir -p ~/.config/tele-notify && cp config.json ~/.config/tele-notify/ && chmod 600 ~/.config/tele-notify/config.json
+deploy/install.sh                 # build and install; run it again after each git pull
 ```
 
-`build-tdlib.sh` builds the TDLib version the bot was tested with and puts `lib/libtdjson.so` next to the program.
+`build-tdlib.sh` builds the TDLib version the bot was tested with. `install.sh` puts `telenotify` and `telenotify-tui` in `~/.local/bin`, TDLib in `~/.local/lib/tele-notify/` and the systemd service in place (no sudo). Your settings live in `~/.config/tele-notify/config.json`; the state and the Telegram login in `~/.local/share/tele-notify/`. Every command finds the config by itself; `--config:FILE` picks another.
 
 ## 2. Log in once
 
 ```bash
-./telenotify login --config:config.json
+telenotify login
 ```
 
 It asks for your phone number, the code Telegram sends you, and your two-step verification password if you have one. Then it lists your chats with their IDs, including archived ones (use these for `chats` and `target_chat`). The login is kept in `~/.local/share/tele-notify/tdlib` (change it with `data_dir`); that folder is only readable by you. Treat it like a password.
@@ -24,8 +25,8 @@ If Telegram asks for something the bot can't handle (an e-mail address, for exam
 ## 3. Run
 
 ```bash
-./telenotify run --config:config.json             # the real thing
-./telenotify run --config:config.json --dry-run   # judge and record, forward nothing, mark nothing read
+telenotify run             # the real thing
+telenotify run --dry-run   # judge and record, forward nothing, mark nothing read
 ```
 
 It first goes through each chat's unread messages, oldest first, then watches for new ones. Every message is recorded, so nothing is judged or forwarded twice, even across restarts. To run it on boot, see [[Autostart setup]].
@@ -33,7 +34,7 @@ It first goes through each chat's unread messages, oldest first, then watches fo
 ## 4. Review the unclear posts
 
 ```bash
-./telenotify review --config:config.json
+telenotify review
 ```
 
 For each post: `s` approves it, `d` discards it, `n` skips, `q` quits. `review` only records your choice, so it works while the bot runs; the bot sends what you approved within a few seconds. Posts that failed (a flood limit, an unreadable picture) also end up here, with the reason.
@@ -41,7 +42,7 @@ For each post: `s` approves it, `d` discards it, `n` skips, `q` quits. `review` 
 ## 5. See what each channel brings
 
 ```bash
-./telenotify stats --config:config.json --days:30
+telenotify stats --days:30
 ```
 
 Per channel: how many posts were published, sent to review and rejected, and how many were forwarded.
@@ -53,7 +54,7 @@ Dry runs keep their own records: add `--dry-run` to `review` and `stats` to look
 While the dry run runs, it notes what the Python bot sends to your channel. Then:
 
 ```bash
-./telenotify compare --config:config.json --days:7
+telenotify compare --days:7
 ```
 
 lists what both bots published, what only Python published (with the Nim bot's verdict and reasons), and what only the Nim bot would have published.

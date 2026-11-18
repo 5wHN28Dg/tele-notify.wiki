@@ -1,12 +1,11 @@
 A live screen for the Nim bot, built with [Textual](https://github.com/Textualize/textual). Open it from a terminal whenever you want and close it again; the bot keeps running either way. Keyboard and mouse both work.
 
 ```bash
-cd ~/tele-notify/tui
-.venv/bin/telenotify-tui --config:/path/to/config.json            # the real bot
-.venv/bin/telenotify-tui --config:/path/to/config.json --dry-run  # the dry run
+telenotify-tui             # the real bot
+telenotify-tui --dry-run   # the dry run
 ```
 
-First time: `python3 -m venv .venv && .venv/bin/pip install -e .` in that folder.
+It's installed with the bot by `deploy/install.sh` (see [[Running the Nim bot]]) and finds the config by itself (`~/.config/tele-notify/config.json`; `--config FILE` picks another).
 
 **Arabic text** is shown right to left in reading order. The screen picks the right way for your terminal: in Kitty only the word order is changed (Kitty joins the letters itself), elsewhere it reorders and joins the letters and tells the terminal not to reorder again. If Arabic still looks reversed, choose by hand with `--bidi=full`, `--bidi=words` or `--bidi=off` (or `TELENOTIFY_BIDI=...`). Under tmux, pick the mode by hand. Text you select and copy in the screen comes out as it was written.
 

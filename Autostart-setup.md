@@ -1,13 +1,10 @@
 These instructions are for Linux with systemd (Ubuntu and most others). The service runs as your user, so no sudo is needed. It is for the Nim bot; see [[Running the Nim bot]] first.
 
-1. Log in once, before starting the service: `./telenotify login --config:config.json`
-2. Install the service that comes with the repo:
+1. Install the bot with `deploy/install.sh` (see [[Running the Nim bot]]); it also puts the service file in place.
+2. Log in once, then start the service:
 
 ```bash
-mkdir -p ~/.config/systemd/user
-cp deploy/tele-notify.service ~/.config/systemd/user/
-# if the repo isn't in ~/tele-notify, edit WorkingDirectory and ExecStart in the copy
-systemctl --user daemon-reload
+telenotify login
 systemctl --user enable --now tele-notify
 loginctl enable-linger "$USER"     # keep it running when you're logged out
 ```
