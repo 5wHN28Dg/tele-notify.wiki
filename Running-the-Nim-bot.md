@@ -48,6 +48,20 @@ Per channel: how many posts were published, sent to review and rejected, and how
 
 Dry runs keep their own records: add `--dry-run` to `review` and `stats` to look at them.
 
+## Compare with the Python bot (stage 4)
+
+While the dry run runs, it notes what the Python bot sends to your channel. Then:
+
+```bash
+./telenotify compare --config:config.json --days:7
+```
+
+lists what both bots published, what only Python published (with the Nim bot's verdict and reasons), and what only the Nim bot would have published.
+
+## Albums and edits
+
+The pictures of an album are judged as one post and forwarded together. A post that was rejected and later edited into a job ad is judged again; published or reviewed posts are never forwarded twice because of an edit.
+
 ## Alerts
 
 If the bot was not running, or had no connection, for more than 10 minutes, it tells you in Saved Messages when it's back. It also tells you when Telegram refuses a forward (for example, you can no longer post in your channel). Set `"alerts": false` to only log these, and `alert_after_minutes` to change the 10 minutes.
