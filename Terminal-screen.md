@@ -23,4 +23,4 @@ How it works: the bot does all the work and keeps its state in `state.sqlite3`; 
 
 Settings it adds to `config.json`: `keep_text_days` (default 90) is how long each post's text is kept for searching.
 
-How the screen is checked: [UI and UX policy](https://github.com/5wHN28Dg/tele-notify/blob/main/docs/UI-UX-POLICY.md) (draft).
+How the screen is checked: [UI and UX policy](https://github.com/5wHN28Dg/tele-notify/blob/main/docs/UI-UX-POLICY.md).
