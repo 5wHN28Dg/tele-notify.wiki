@@ -3,7 +3,7 @@ The v4 filter is written in Nim. For every post it gives one of three verdicts, 
 | Verdict | Meaning |
 |---|---|
 | `publish` | Positive evidence that it's an entry-level job in your field, in Basra (or remote) |
-| `review` | Role and place fit, but the level is unclear. Goes to your Saved Messages |
+| `review` | Role and place fit, but the level is unclear. Waits in tele-notify's review queue (`telenotify review`); the Python bot sends these to your Saved Messages |
 | `reject` | Not for you; the reason says why |
 
 ## What it reads

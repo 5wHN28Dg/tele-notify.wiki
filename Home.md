@@ -10,10 +10,11 @@ tele-notify is being rewritten in Nim, in stages. The Python version keeps worki
 |---|---|---|
 | 1 | Filter core: `telenotify check` / `telenotify eval` | ✅ on `main` |
 | 2 | OCR and job-board reading | ✅ on `main` |
-| 3 | Telegram listener (TDLib) | ⏳ |
+| 3 | Telegram listener (TDLib), review queue, stats, downtime alerts | ✅ on `main` |
 | 4 | Side-by-side run, then switch | ⏳ |
 
 * [[New filter (v4)]]: how the new filter decides, and how to test your keywords.
+* [[Running the Nim bot]]: build, log in, dry run, review, stats.
 * In the repo: [`docs/rewrite-guide.md`](https://github.com/5wHN28Dg/tele-notify/blob/main/docs/rewrite-guide.md) (how the code works) and [`docs/problems-report.md`](https://github.com/5wHN28Dg/tele-notify/blob/main/docs/problems-report.md) (why the rewrite).
 
 ## Pages

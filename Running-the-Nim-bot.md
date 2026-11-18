@@ -1,0 +1,53 @@
+The Nim bot (v4) is complete but still being tried next to the Python bot. Until it replaces it, run it with `--dry-run`, so the two bots don't both forward.
+
+## 1. Build
+
+You need [Nim](https://nim-lang.org/install.html) 2.2, tesseract with Arabic, and, for TDLib (Telegram's official library), cmake, a C++ compiler and the zlib and OpenSSL headers.
+
+```bash
+nimble build -d:release
+JOBS=2 deploy/build-tdlib.sh      # once; about 4 GB of RAM per job, 20-60 minutes
+```
+
+`build-tdlib.sh` builds the TDLib version the bot was tested with and puts `lib/libtdjson.so` next to the program.
+
+## 2. Log in once
+
+```bash
+./telenotify login --config:config.json
+```
+
+It asks for your phone number, the code Telegram sends you, and your two-step verification password if you have one. Then it lists your chats with their IDs, including archived ones (use these for `chats` and `target_chat`). The login is kept in `~/.local/share/tele-notify/tdlib` (change it with `data_dir`); that folder is only readable by you. Treat it like a password.
+
+If Telegram asks for something the bot can't handle (an e-mail address, for example), it says so: log in once with an official Telegram app, then try again.
+
+## 3. Run
+
+```bash
+./telenotify run --config:config.json --dry-run   # judge and record, forward nothing, mark nothing read
+./telenotify run --config:config.json             # the real thing
+```
+
+It first goes through each chat's unread messages, oldest first, then watches for new ones. Every message is recorded, so nothing is judged or forwarded twice, even across restarts. To run it on boot, see [[Autostart setup]].
+
+## 4. Review the unclear posts
+
+```bash
+./telenotify review --config:config.json
+```
+
+For each post: `s` approves it, `d` discards it, `n` skips, `q` quits. `review` only records your choice, so it works while the bot runs; the bot sends what you approved within a few seconds. Posts that failed (a flood limit, an unreadable picture) also end up here, with the reason.
+
+## 5. See what each channel brings
+
+```bash
+./telenotify stats --config:config.json --days:30
+```
+
+Per channel: how many posts were published, sent to review and rejected, and how many were forwarded.
+
+Dry runs keep their own records: add `--dry-run` to `review` and `stats` to look at them.
+
+## Alerts
+
+If the bot was not running, or had no connection, for more than 10 minutes, it tells you in Saved Messages when it's back. It also tells you when Telegram refuses a forward (for example, you can no longer post in your channel). Set `"alerts": false` to only log these, and `alert_after_minutes` to change the 10 minutes.
