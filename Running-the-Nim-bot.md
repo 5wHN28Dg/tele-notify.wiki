@@ -65,3 +65,7 @@ The pictures of an album are judged as one post and forwarded together. A post t
 ## Alerts
 
 If the bot was not running, or had no connection, for more than 10 minutes, it tells you in Saved Messages when it's back. It also tells you when Telegram refuses a forward (for example, you can no longer post in your channel). Set `"alerts": false` to only log these, and `alert_after_minutes` to change the 10 minutes.
+
+## Startup backlog
+
+At startup the bot reads every watched chat's unread messages first and logs its progress (`backlog: 25/187 checked`). If a chat can't be read (no connection yet, a timeout), it's tried again about every minute, then less often, until it works; nothing in that chat is marked read before then, so its backlog isn't lost.

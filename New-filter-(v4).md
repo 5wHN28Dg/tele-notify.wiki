@@ -16,7 +16,7 @@ Before deciding, v4 gathers:
 ## How it decides
 
 1. **Not a job advert?** Job seekers (including CVs: a line that is just "WHO AM I?" or "Career objective"), course ads and school notices are rejected; so is a post with no job wording at all (مطلوب، تعلن، hiring, vacancy, CV…).
-2. **Multi-job posts** are split into one block per job, so the experience requirement of job 2 doesn't spoil job 5.
+2. **Multi-job posts** are split into one block per job, so the experience requirement of job 2 doesn't spoil job 5. A numbered job counts as yours when it names your title, or when it names some job ("3. Commissioning Engineer") and asks for your degree; another job's lines and requirements stay with it.
 3. For each job:
    * **Role**: your keywords, ignoring roles marked senior/lead/manager/مشرف/اول…
    * **Location**: a "📍 / Location: / موقع العمل / من سكنة" line decides first. "شارع البصرة" in Baghdad isn't Basra.
