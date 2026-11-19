@@ -22,4 +22,4 @@ How it works: the bot does all the work and keeps its state in `state.sqlite3`; 
 
 Settings it adds to `config.json`: `keep_text_days` (default 90) is how long each post's text is kept for searching.
 
-How the screen is checked: [UI and UX policy](https://github.com/5wHN28Dg/tele-notify/blob/main/docs/UI-UX-POLICY.md).
+How the screen, the command line and the bot's messages are checked: the [UX profile](https://github.com/5wHN28Dg/tele-notify/blob/main/docs/ux-profile.md) (under the owner's general UI and UX policy, adopted 2026-11-19) and the older [project policy](https://github.com/5wHN28Dg/tele-notify/blob/main/docs/UI-UX-POLICY.md). Known gaps are the [`ux` issues](https://github.com/5wHN28Dg/tele-notify/issues?q=is%3Aopen+label%3Aux).
