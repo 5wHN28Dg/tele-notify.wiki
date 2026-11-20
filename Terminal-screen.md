@@ -20,6 +20,8 @@ It's installed with the bot by `deploy/install.sh` (see [[Running the Nim bot]])
 
 How it works: the bot does all the work and keeps its state in `state.sqlite3`; the screen reads that, writes your review choices the same way `telenotify review` does, edits `config.json`, and runs the `telenotify` program whenever the filter itself is needed, so the screen and the bot never disagree about a verdict.
 
+If another program holds the state file locked for a moment (the bot writing, a backup), the Dashboard and Review say "The state file is busy (another program has it locked); retrying…" and carry on by themselves; a review choice that couldn't be saved stays on screen ("NOT recorded … try again") until you make the next one.
+
 Settings it adds to `config.json`: `keep_text_days` (default 90) is how long each post's text is kept for searching.
 
 How the screen, the command line and the bot's messages are checked: the [UX profile](https://github.com/5wHN28Dg/tele-notify/blob/main/docs/ux-profile.md) (under the owner's general UI and UX policy, adopted 2026-11-19) and the older [project policy](https://github.com/5wHN28Dg/tele-notify/blob/main/docs/UI-UX-POLICY.md). Known gaps are the [`ux` issues](https://github.com/5wHN28Dg/tele-notify/issues?q=is%3Aopen+label%3Aux).
