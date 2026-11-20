@@ -7,7 +7,7 @@ telenotify-tui --dry-run   # the dry run
 
 It's installed with the bot by `deploy/install.sh` (see [[Running the Nim bot]]) and finds the config by itself (`~/.config/tele-notify/config.json`; `--config FILE` picks another).
 
-**Arabic text** is shown right to left in reading order. The screen picks the right way for your terminal: in Kitty only the word order is changed (Kitty joins the letters itself), elsewhere it reorders and joins the letters and tells the terminal not to reorder again. If Arabic still looks reversed, choose by hand with `--bidi=full`, `--bidi=words` or `--bidi=off` (or `TELENOTIFY_BIDI=...`). Under tmux, pick the mode by hand. Text you select and copy in the screen comes out as it was written.
+**Arabic text** is shown right to left in reading order. The screen picks the right way for your terminal: in Kitty only the word order is changed (Kitty joins the letters itself), elsewhere it reorders and joins the letters and tells the terminal not to reorder again. If Arabic still looks reversed, choose by hand with `--bidi=full`, `--bidi=words` or `--bidi=off` (or `TELENOTIFY_BIDI=...`). Under tmux, pick the mode by hand. In GNOME Terminal or Ptyxis, use a monospace font that has Arabic letters, such as DejaVu Sans Mono: with one that doesn't (Ubuntu Sans Mono, for example) the letters come from a wider fallback font and overlap, so words run together and letters like ر and ا seem to vanish. Text you select and copy in the screen comes out as it was written.
 
 | Tab | Key | What it does |
 |---|---|---|
