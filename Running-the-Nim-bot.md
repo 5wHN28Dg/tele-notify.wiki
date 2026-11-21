@@ -86,6 +86,8 @@ To watch and manage the bot from a terminal (dashboard, review queue, search, se
 
 **Instagram posts linked in ads (optional).** Instagram shows its posts only to logged-in visitors, so the bot reads them through a kittygram (an open-source Instagram front end, codeberg.org/irelephant/kittygram) on the same server: set `"instagram_frontend": "http://127.0.0.1:8430"` in config.json (kittygram's `allow_json` must be on). The bot then reads up to two linked posts per ad, up to three pictures each, with OCR, within about 45 seconds; a short ad whose Instagram post can't be read goes to review instead of being rejected. Share links (`instagram.com/share/…`) aren't read.
 
+To install kittygram on a Debian or Ubuntu server, run `sudo sh deploy/install-kittygram.sh` from a checkout. It takes a few minutes the first time: it installs a few packages, adds a `kittygram` user, builds what kittygram needs in `/opt/kittygram` from checked downloads, and starts it as a service that only this machine can reach (port 8430; give another port as the first argument). At the end it prints the `instagram_frontend` line to put in config.json. Run it again any time: it keeps kittygram's settings and only rebuilds what changed.
+
 **Notifications on your phone and laptop (optional).** Messages the bot writes to your Saved Messages never notify you, because they come from yourself. To get real notifications, make a bot of your own: open @BotFather in Telegram, send `/newbot`, press **Start** in the new bot's chat, and put its token in config.json as `"notify_bot_token": "…"`. tele-notify then tells you through that bot:
 - when a post goes to the review queue ("🔎 For review"),
 - when one is published ("✅ Published"),
