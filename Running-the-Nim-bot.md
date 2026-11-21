@@ -93,4 +93,4 @@ To install kittygram on a Debian or Ubuntu server, run `sudo sh deploy/install-k
 - when one is published ("✅ Published"),
 - and every alert.
 
-A backlog after downtime sends one summary ("📥 Backlog read: …") instead of one message per post. The first time it reaches you it says "🔔 tele-notify notifications are on". You can turn kinds off with `"notify_published": false` and `"notify_review": false`; `"alerts": false` turns the alerts off. If the bot can't reach you (Start not pressed, or a wrong token), the terminal screen shows an alert. Keep the token secret.
+A backlog after downtime sends one summary ("📥 Backlog read: …") instead of one message per post. The first time it reaches you it says "🔔 tele-notify notifications are on". You can turn kinds off with `"notify_published": false` and `"notify_review": false`, or with their switches in the terminal screen's Settings → Bot (which also says when nothing can be sent: no or a malformed token, or a dry run); `"alerts": false` turns the alerts off. If the bot can't reach you (Start not pressed, or a wrong token), the terminal screen shows an alert. Keep the token secret.
