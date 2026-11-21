@@ -80,3 +80,6 @@ If a watched channel or group bans you, removes you, or can't be read any more (
 ## Terminal screen
 
 To watch and manage the bot from a terminal (dashboard, review queue, search, settings), see [[Terminal screen|Terminal-screen]].
+
+
+**Instagram posts linked in ads (optional).** Instagram shows its posts only to logged-in visitors, so the bot reads them through a kittygram (an open-source Instagram front end, codeberg.org/irelephant/kittygram) on the same server: set `"instagram_frontend": "http://127.0.0.1:8430"` in config.json (kittygram's `allow_json` must be on). The bot then reads up to two linked posts per ad, up to three pictures each, with OCR, within about 45 seconds; a short ad whose Instagram post can't be read goes to review instead of being rejected. Share links (`instagram.com/share/…`) aren't read.
