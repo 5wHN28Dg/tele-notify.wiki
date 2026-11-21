@@ -16,6 +16,8 @@ It's installed with the bot by `deploy/install.sh` (see [[Running the Nim bot]])
 | Search | `3` | Search everything the bot judged and see why; `j` re-judges a post with your current settings (`J` follows links too); `p` lets you paste any post to try it |
 | Settings | `4` | Keywords, places (pick an item, then `del`/`x` deletes, `enter` edits, `a` adds, or use the buttons; `D` removes duplicates), watched chats (by name), the target chat and the bot's options; `t` tests your change on the corpus first; `ctrl+s` saves with a backup and offers to restart the bot |
 
+In a window under 100 columns the Dashboard shows the Bot box and the Activity box one at a time, full width: `v` flips between them (and `p` / `d` show Activity first); under 30 rows the post details below the live feed take less room.
+
 `ctrl+r` refreshes the tab; `ctrl+q` quits (it asks first if Settings has unsaved changes).
 
 How it works: the bot does all the work and keeps its state in `state.sqlite3`; the screen reads that, writes your review choices the same way `telenotify review` does, edits `config.json`, and runs the `telenotify` program whenever the filter itself is needed, so the screen and the bot never disagree about a verdict.
