@@ -14,6 +14,8 @@ deploy/install.sh                 # build and install; run it again after each g
 
 **On a server.** To run the bot on a server instead, give it a user of its own with lingering on (`loginctl enable-linger`), the same layout and service, and update it from your checkout with `deploy/push-to-server.sh USER@HOST [ssh options]`. It builds here, checks the new bot runs there, swaps the bot, TDLib, screen and service together, keeps the previous set for a rollback, and restarts the service, rolling back by itself if the bot doesn't stay up. The server needs python3 with venv, flock and GNU coreutils, and a glibc, libssl and libsqlite3 at least as new as the ones the bot was built against. Open the screen there with `ssh -t USER@HOST telenotify-tui`.
 
+**Updates by themselves.** Each install also turns on a nightly self-update (a systemd user timer, around 04:00 Baghdad time). It installs the latest [GitHub release](https://github.com/5wHN28Dg/tele-notify/releases) when it's newer than what's installed, after checking the package's checksum, with the same checks and automatic rollback as a push. TDLib is kept as it is. If an update fails, you get an alert on the terminal screen and through your notification bot. See what it did with `journalctl --user -u tele-notify-update`; turn it off with `systemctl --user disable --now tele-notify-update.timer` (later installs leave it off).
+
 ## 2. Log in once
 
 ```bash
