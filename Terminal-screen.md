@@ -22,7 +22,7 @@ In a window under 100 columns the Dashboard shows the Bot box and the Activity b
 
 How it works: the bot does all the work and keeps its state in `state.sqlite3`; the screen reads that, writes your review choices the same way `telenotify review` does, edits `config.json`, and runs the `telenotify` program whenever the filter itself is needed, so the screen and the bot never disagree about a verdict.
 
-If another program holds the state file locked for a moment (the bot writing, a backup), the Dashboard and Review say "The state file is busy (another program has it locked); retrying…" and carry on by themselves; a review choice that couldn't be saved stays on screen ("NOT recorded … try again") until you make the next one.
+If another program holds the state file locked for a moment (the bot writing, a backup), the Dashboard and Review say "The state file is busy (another program has it locked); retrying…" and carry on by themselves; a review choice that couldn't be saved stays on screen ("NOT recorded … try again") until you make the next one. Search and Settings use the same words: Search says "file busy" by its count with the full sentence beside the results (ctrl+r searches again); Settings says it in its Chats section and keeps working without the chat list. If the state file can't be read at all, every tab says "Can't read the state file. Check the bot's log: journalctl --user -u tele-notify" and keeps what it last showed.
 
 Settings it adds to `config.json`: `keep_text_days` (default 90) is how long each post's text is kept for searching.
 
