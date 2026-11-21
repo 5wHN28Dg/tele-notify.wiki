@@ -12,6 +12,8 @@ deploy/install.sh                 # build and install; run it again after each g
 
 `build-tdlib.sh` builds the TDLib version the bot was tested with. `install.sh` puts `telenotify` and `telenotify-tui` in `~/.local/bin`, TDLib in `~/.local/lib/tele-notify/` and the systemd service in place (no sudo). Your settings live in `~/.config/tele-notify/config.json`; the state and the Telegram login in `~/.local/share/tele-notify/`. Every command finds the config by itself; `--config:FILE` picks another.
 
+**On a server.** To run the bot on a server instead, give it a user of its own with lingering on (`loginctl enable-linger`), the same layout and service, and update it from your checkout with `deploy/push-to-server.sh USER@HOST [ssh options]`. It builds here, checks the new bot runs there, swaps the bot, TDLib, screen and service together, keeps the previous set for a rollback, and restarts the service, rolling back by itself if the bot doesn't stay up. The server needs python3 with venv, flock and GNU coreutils, and a glibc, libssl and libsqlite3 at least as new as the ones the bot was built against. Open the screen there with `ssh -t USER@HOST telenotify-tui`.
+
 ## 2. Log in once
 
 ```bash
