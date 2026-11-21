@@ -53,6 +53,8 @@ Per channel: how many posts were published, sent to review and rejected, and how
 
 Dry runs keep their own records: add `--dry-run` to `review` and `stats` to look at them.
 
+`telenotify stats` also shows the forwarding time: how long a post takes from going up in its chat to reaching your channel. It shows three lines: live posts, posts caught up after downtime, and posts sent after your review. Each says the typical time and the time 95 of 100 posts stay within. Posts from before v4.3.0 have no date and are left out. When it starts the first time after updating, the bot upgrades its state file and keeps a copy of the old one beside it (`state.sqlite3.bak-0`).
+
 ## Compare with the Python bot (stage 4, done)
 
 While the dry run runs, it notes what the Python bot sends to your channel. Then:
