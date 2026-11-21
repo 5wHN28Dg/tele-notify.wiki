@@ -83,3 +83,10 @@ To watch and manage the bot from a terminal (dashboard, review queue, search, se
 
 
 **Instagram posts linked in ads (optional).** Instagram shows its posts only to logged-in visitors, so the bot reads them through a kittygram (an open-source Instagram front end, codeberg.org/irelephant/kittygram) on the same server: set `"instagram_frontend": "http://127.0.0.1:8430"` in config.json (kittygram's `allow_json` must be on). The bot then reads up to two linked posts per ad, up to three pictures each, with OCR, within about 45 seconds; a short ad whose Instagram post can't be read goes to review instead of being rejected. Share links (`instagram.com/share/…`) aren't read.
+
+**Notifications on your phone and laptop (optional).** Messages the bot writes to your Saved Messages never notify you, because they come from yourself. To get real notifications, make a bot of your own: open @BotFather in Telegram, send `/newbot`, press **Start** in the new bot's chat, and put its token in config.json as `"notify_bot_token": "…"`. tele-notify then tells you through that bot:
+- when a post goes to the review queue ("🔎 For review"),
+- when one is published ("✅ Published"),
+- and every alert.
+
+A backlog after downtime sends one summary ("📥 Backlog read: …") instead of one message per post. The first time it reaches you it says "🔔 tele-notify notifications are on". You can turn kinds off with `"notify_published": false` and `"notify_review": false`; `"alerts": false` turns the alerts off. If the bot can't reach you (Start not pressed, or a wrong token), the terminal screen shows an alert. Keep the token secret.
