@@ -69,6 +69,10 @@ lists what both bots published, what only Python published (with the Nim bot's v
 
 The pictures of an album are judged as one post and forwarded together. A post that was rejected and later edited into a job ad is judged again; published or reviewed posts are never forwarded twice because of an edit.
 
+## When a chat doesn't allow forwarding
+
+By default (`"forward_fallback": "link"`) the bot posts two lines instead: `match: <role>` and `post link: <link>`. A private chat's link only opens for its members. With `"forward_fallback": "summary"` (off until the owner has checked it), a post from a **public channel** gets the bot's own short summary (role, place and where it came from, in Arabic, at most 400 characters), and a post from anywhere else goes to the review queue, with nothing posted. Numbers in the summary that Telegram could read as a card number are broken up with "·". If a summary or link can't be sent, the post goes back to the review queue with the reason, and repeated failures are counted ("could not send (3 tries): …"). Any other value stops the bot at start-up with a config error.
+
 ## Alerts
 
 If the bot was not running, or had no connection, for more than 10 minutes, it tells you in Saved Messages when it's back. It also tells you when Telegram refuses a forward (for example, you can no longer post in your channel). Set `"alerts": false` to only log these, and `alert_after_minutes` to change the 10 minutes.
