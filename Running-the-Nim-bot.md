@@ -71,7 +71,7 @@ The pictures of an album are judged as one post and forwarded together. A post t
 
 ## When a chat doesn't allow forwarding
 
-By default (`"forward_fallback": "link"`) the bot posts two lines instead: `match: <role>` and `post link: <link>`. A private chat's link only opens for its members. With `"forward_fallback": "summary"` (off until the owner has checked it), a post from a **public channel** gets the bot's own short summary (role, place and where it came from, in Arabic, at most 400 characters), and a post from anywhere else goes to the review queue, with nothing posted. Numbers in the summary that Telegram could read as a card number are broken up with "·". If a summary or link can't be sent, the post goes back to the review queue with the reason, and repeated failures are counted ("could not send (3 tries): …"). Any other value stops the bot at start-up with a config error.
+By default (`"forward_fallback": "link"`) the bot posts two lines instead: `match: <role>` and `post link: <link>`. A private chat's link only opens for its members. With `"forward_fallback": "summary"` (on in production since 2026-11-22), a post from a **public channel** gets the bot's own short summary (role, place and where it came from, in Arabic, at most 400 characters), and a post from anywhere else goes to the review queue, with nothing posted. Numbers in the summary that Telegram could read as a card number are broken up with "·". If a summary or link can't be sent, the post goes back to the review queue with the reason, and repeated failures are counted ("could not send (3 tries): …"). Any other value stops the bot at start-up with a config error.
 
 ## Alerts
 
