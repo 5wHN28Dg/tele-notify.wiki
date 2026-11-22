@@ -41,7 +41,7 @@ It first goes through each chat's unread messages, oldest first, then watches fo
 telenotify review
 ```
 
-For each post: `s` approves it, `d` discards it, `n` skips, `q` quits. `review` only records your choice, so it works while the bot runs; the bot sends what you approved within a few seconds. Posts that failed (a flood limit, an unreadable picture) also end up here, with the reason.
+For each post: `s` approves it, `d` discards it, `n` skips, `q` quits. `s` and `d` ask first ("Send this post to the channel? [y/N]"); only `y` goes ahead. In a script (input isn't a terminal) it does nothing unless you add `--yes` or `--no` to answer every question. `review` only records your choice, so it works while the bot runs. The bot sends what you approved after a 30-second undo window (`"undo_seconds"` in config.json: 0 turns it off, at most 600), during which the terminal screen can undo it. Posts that failed (a flood limit, an unreadable picture) also end up here, with the reason.
 
 ## 5. See what each channel brings
 
