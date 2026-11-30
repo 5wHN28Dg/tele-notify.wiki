@@ -100,3 +100,11 @@ To install kittygram on a Debian or Ubuntu server, run `sudo sh deploy/install-k
 - and every alert.
 
 A backlog after downtime sends one summary ("📥 Backlog read: …") instead of one message per post. The first time it reaches you it says "🔔 tele-notify notifications are on". You can turn kinds off with `"notify_published": false` and `"notify_review": false`, or with their switches in the terminal screen's Settings → Bot (which also says when nothing can be sent: no or a malformed token, or a dry run); `"alerts": false` turns the alerts off. If the bot can't reach you (Start not pressed, or a wrong token), the terminal screen shows an alert. Keep the token secret.
+
+**Managing tele-notify from your notification bot (since v4.8.0).** With `notify_bot_token` set, you can also run it from that bot's chat:
+- Each post for review comes with **Send**, **Match, don't send** and **Discard** buttons. They record your decision exactly as `telenotify review` and the terminal screen do. Send waits for the undo window (`undo_seconds`, 30 s by default). An **Undo** button stays on the message as long as the screen could undo it: until the bot starts sending the post, and for a match or a discard, any time.
+- The message keeps itself up to date: it shows "being sent", then "Sent to your channel.". If a send fails, it says why and gives you the buttons back. If the bot was stopped while sending, it warns that the post may already be in your channel.
+- `/status` shows whether the bot is running and connected, dry run or real, its version, what's waiting for review and the last alert. `/stats` shows today's numbers and the last 7 days'. `/help` lists the commands.
+- Only your own Telegram account can use any of this: the bot ignores everyone else without answering.
+- `"bot_control": false` turns the buttons and commands off; the notifications stay. They are on for the real bot by default and off for a dry run, because Telegram lets only one program read a bot's chat.
+- To keep the buttons current across restarts, the bot keeps each review message's chat and message id for an hour after your decision. It keeps them until a send in progress finishes, but never more than 24 hours, and deletes them at once if the message is gone.
